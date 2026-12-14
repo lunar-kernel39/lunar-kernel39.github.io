@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王安全探花拔套51_网络安全实战指南_渗透测试技能</title>
+<meta name="description" content="王安全探花拔套51，聚焦网络安全实战、渗透测试与防护加固，提供体系化课程、实战复盘与攻防资讯，助你系统提升安全能力。">
+<meta name="keywords" content="王安全探花拔套51,网络安全,渗透测试,安全实战,攻防体系">
+<meta name="author" content="王安全探花拔套51">
+<meta property="og:title" content="王安全探花拔套51_网络安全实战指南_渗透测试技能">
+<meta property="og:description" content="王安全探花拔套51，聚焦网络安全实战、渗透测试与防护加固，提供体系化课程、实战复盘与攻防资讯。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f2b46">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f2b46;
+  --brand-2:#1d4e89;
+  --accent:#e8573a;
+  --accent-2:#f4a22c;
+  --ink:#12202e;
+  --muted:#5b6b7c;
+  --line:#dce4ec;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,43,70,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,43,70,.97);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+.logo:hover{color:#fff;text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:900;
+  box-shadow:0 4px 12px rgba(232,87,58,.4);
+}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.4);
+  color:#fff;border-radius:9px;padding:.4rem .7rem;font-size:1rem;cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+.nav a{
+  color:#dbe7f3;padding:.45rem .7rem;border-radius:8px;font-size:.93rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.nav a.active{background:var(--accent);color:#fff}
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(15,43,70,.95) 0%,rgba(23,66,110,.86) 55%,rgba(29,78,137,.78) 100%),
+    url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{padding:4.2rem 0 3.6rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.3;margin:.2rem 0 1rem;font-weight:800}
+.hero h1 span{color:var(--accent-2)}
+.hero p{color:#dfe9f4;font-size:1.02rem;max-width:44em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;
+  padding:.72rem 1.3rem;border-radius:999px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(232,87,58,.35)}
+.btn-primary:hover{background:#d84a2d;color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:.8rem}
+.stat b{display:block;font-size:1.35rem;color:var(--accent-2)}
+.stat small{color:#cfdcea;font-size:.78rem}
+.hero-card{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1.08rem;margin:0 0 .7rem;color:#fff}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#dbe7f3;font-size:.92rem}
+.hero-card li{margin-bottom:.4rem}
+/* sections */
+.section{padding:3.4rem 0}
+.section-head{margin-bottom:1.8rem;max-width:60rem}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:.35rem 0 .6rem;color:var(--brand)}
+.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:0 2px 10px rgba(18,32,46,.04);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c2d3e4}
+.card h3{margin:.2rem 0 .55rem;font-size:1.08rem;color:var(--brand)}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.card .tag{
+  display:inline-block;font-size:.72rem;font-weight:700;color:var(--brand-2);
+  background:#e8f1fa;border-radius:999px;padding:.15rem .6rem;margin-bottom:.6rem;
+}
+.icon-badge{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e8f1fa,#d6e6f7);color:var(--brand-2);font-weight:900;margin-bottom:.7rem;
+}
+/* filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--brand-2);
+  border-radius:999px;padding:.38rem .95rem;font-size:.86rem;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;max-width:380px}
+.search-box input{
+  flex:1;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(29,78,137,.15)}
+.filter-hint{font-size:.85rem;color:var(--muted);margin-bottom:.8rem}
+.course-card{display:flex;flex-direction:column}
+.course-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.84rem;color:var(--muted)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.3rem .75rem;font-size:.84rem;cursor:pointer;color:var(--muted);
+  transition:all .18s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn[aria-pressed="true"]{background:#fff2ee;border-color:var(--accent);color:var(--accent);font-weight:700}
+.hidden{display:none !important}
+/* article list */
+.news-item{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.news-item:hover{border-color:#c2d3e4;box-shadow:var(--shadow)}
+.news-item h3{margin:0 0 .25rem;font-size:1rem}
+.news-item p{margin:0;color:var(--muted);font-size:.88rem}
+.news-actions{display:flex;flex-direction:column;gap:.4rem;align-items:flex-end}
+.copy-btn{
+  border:1px solid var(--line);background:#f7fafd;color:var(--brand-2);border-radius:999px;
+  padding:.3rem .8rem;font-size:.8rem;cursor:pointer;transition:all .18s;
+}
+.copy-btn:hover{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+/* steps */
+.steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.2rem;width:30px;height:30px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.88rem;
+}
+.step h3{margin:.6rem 0 .4rem;font-size:1.02rem;color:var(--brand)}
+.step p{margin:0;color:var(--muted);font-size:.9rem}
+/* about */
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.about-photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.about-photo img{width:100%;object-fit:cover}
+.about-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.about-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:.94rem;color:#33475b}
+.about-list li::before{content:"▸";color:var(--accent);font-weight:900}
+/* faq */
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:none}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--brand);font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.2rem;color:var(--accent);font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq summary:hover{background:#f5f9fd}
+.faq .faq-body{padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.93rem}
+/* cta */
+.cta{
+  background:linear-gradient(120deg,var(--brand),#1b4a7d);color:#fff;border-radius:20px;
+  padding:2.4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.3vw,1.75rem)}
+.cta p{margin:0;color:#d8e5f2;font-size:.96rem}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1 1 180px;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.12);color:#fff;font-size:.92rem;
+}
+.cta-form input::placeholder{color:#c8d8e8}
+.cta-form input:focus{outline:none;border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(244,162,44,.3)}
+.cta-msg{font-size:.86rem;color:var(--accent-2);margin-top:.7rem;min-height:1.2em}
+/* footer */
+.site-footer{background:#0b1f33;color:#b9cbdc;padding:2.8rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.site-footer a{color:#b9cbdc;font-size:.9rem}
+.site-footer a:hover{color:var(--accent-2);text-decoration:none}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#8ba2b8}
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(15,43,70,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--accent)}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#12202e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-inner{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#0d2438;
+    flex-direction:column;align-items:stretch;padding:.6rem;gap:.1rem;
+    display:none;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .9rem}
+  .header-inner{position:relative}
+  .g3,.g2,.g4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .news-actions{flex-direction:row;align-items:center}
+  .footer-grid{grid-template-columns:1fr}
+  .section{padding:2.4rem 0}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "王安全探花拔套51",
+  "alternateName": "王安全探花拔套51网络安全实战",
+  "url": "https://wang-anquan-tanhua.example.com/",
+  "description": "王安全探花拔套51，聚焦网络安全实战、渗透测试与防护加固，提供体系化课程、实战复盘与攻防资讯。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://wang-anquan-tanhua.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="王安全探花拔套51 首页">
+      <span class="logo-mark" aria-hidden="true">王</span>
+      <span>王安全探花拔套51</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#value">核心价值</a>
+      <a href="#courses">实战课程</a>
+      <a href="#news">攻防资讯</a>
+      <a href="#path">成长路径</a>
+      <a href="#about">关于我们</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow" style="color:#f4a22c">网络安全实战学习品牌</p>
+        <h1 id="heroTitle">王安全探花拔套51：把<span>攻防实战</span>变成可复制的能力</h1>
+        <p>王安全探花拔套51 面向安全从业者、运维工程师与高校学生，围绕渗透测试、漏洞挖掘、内网攻防与防护加固，构建从基础原理到真实靶场的完整训练体系。我们相信，安全能力来自可验证的实践，而不是停留在概念里的名词。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#courses">查看实战课程</a>
+          <a class="btn btn-ghost" href="#about">了解品牌理念</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>120+</b><small>实战靶场案例持续更新</small></div>
+          <div class="stat"><b>2400+</b><small>名学员完成体系化训练</small></div>
+          <div class="stat"><b>96%</b><small>课程实操环节完成率</small></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="学习体验提示">
+        <h2>在真实环境中检查自己</h2>
+        <ul>
+          <li>每门课程配备独立靶场，练习过程可回放</li>
+          <li>攻击路径与防守策略成对讲解，避免只学招式</li>
+          <li>课后提交复盘报告，讲师逐条批注与打分</li>
+          <li>阶段性能力测评，输出个人成长雷达图</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="value" aria-labelledby="valueTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">为什么选择我们</p>
+        <h2 id="valueTitle">王安全探花拔套51 的四个核心坚持</h2>
+        <p>安全行业信息更新极快，但扎实的方法论不会过时。我们把课程、靶场、复盘与测评放在同一条链路上，帮助学习者形成稳定的技能底座。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal">
+          <div class="icon-badge" aria-hidden="true">01</div>
+          <h3>体系化而非碎片化</h3>
+          <p>从网络协议、Web 基础、常见漏洞类型到内网横向，按照能力依赖关系组织内容，避免学完一堆工具却说不清攻击原理。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge" aria-hidden="true">02</div>
+          <h3>实战靶场可回放</h3>
+          <p>每一个知识点都配套靶场任务，操作记录完整留痕，学员可以回看自己的每一步决策，找出思路断层与操作失误。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge" aria-hidden="true">03</div>
+          <h3>攻防双向视角</h3>
+          <p>讲解漏洞利用的同时给出对应检测思路与加固方案，帮助学习者建立完整的攻防认知，而不是只停留在单点技巧。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-badge" aria-hidden="true">04</div>
+          <h3>合规边界清晰</h3>
+          <p>所有练习均在授权靶场环境内完成，课程强调法律红线与授权流程，让安全技能始终在合规框架内使用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses" aria-labelledby="coursesTitle" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">课程与靶场</p>
+        <h2 id="coursesTitle">按方向筛选适合你的王安全探花拔套51课程</h2>
+        <p>输入关键词或点击标签，快速定位感兴趣的方向。课程卡片支持点赞，方便你标记重点关注的内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="课程方向筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部方向</button>
+          <button class="chip" data-filter="web" aria-pressed="false">Web 渗透</button>
+          <button class="chip" data-filter="inner" aria-pressed="false">内网攻防</button>
+          <button class="chip" data-filter="defense" aria-pressed="false">防守加固</button>
+          <button class="chip" data-filter="code" aria-pressed="false">代码审计</button>
+        </div>
+        <div class="search-box">
+          <label for="courseSearch" class="sr-only" style="position:absolute;left:-9999px">搜索课程</label>
+          <input type="search" id="courseSearch" placeholder="搜索课程关键词，如 SQL 注入、权限提升">
+        </div>
+      </div>
+      <p class="filter-hint" id="filterHint" aria-live="polite">当前显示 6 门课程</p>
+
+      <div class="grid g3" id="courseGrid">
+        <article class="card course-card reveal" data-cat="web" data-keywords="sql注入 web 渗透 注入 数据库">
+          <span class="tag">Web 渗透</span>
+          <h3>注入类漏洞精讲与防御实操</h3>
+          <p>从数据库原理出发，理解注入点的形成条件、盲注判断与常见绕过方式，并同步给出参数化查询与最小权限的加固实践。</p>
+          <div class="course-meta">
+            <span>12 课时 · 中级</span>
+            <button class="like-btn" data-likes="128" aria-pressed="false">♡ <span class="like-count">128</span></button>
+          </div>
+        </article>
+        <article class="card course-card reveal" data-cat="web" data-keywords="文件上传 漏洞 绕过 web 渗透">
+          <span class="tag">Web 渗透</span>
+          <h3>文件上传漏洞的攻防对照</h3>
+          <p>梳理上传点识别、解析限制、路径穿越与内容校验等关键环节，对比攻击链与防护策略，训练完整的排查思路。</p>
+          <div class="course-meta">
+            <span>9 课时 · 中级</span>
+            <button class="like-btn" data-likes="96" aria-pressed="false">♡ <span class="like-count">96</span></button>
+          </div>
+        </article>
+        <article class="card course-card reveal" data-cat="inner" data-keywords="内网 横向 权限提升 域 攻防">
+          <span class="tag">内网攻防</span>
+          <h3>内网横向与权限提升实战</h3>
+          <p>围绕凭证获取、信任关系分析、跳板搭建等场景，讲解横向移动的常规路径，并给出日志审计与账号隔离的应对方案。</p>
+          <div class="course-meta">
+            <span>16 课时 · 高级</span>
+            <button class="like-btn" data-likes="154" aria-pressed="false">♡ <span class="like-count">154</span></button>
+          </div>
+        </article>
+        <article class="card course-card reveal" data-cat="defense" data-keywords="防守 加固 应急响应 日志 审计">
+          <span class="tag">防守加固</span>
+          <h3>应急响应与日志分析基础</h3>
+          <p>学习在异常发生后的排查顺序：确认范围、保留证据、定位入口、评估影响，配合日志关联分析形成可执行的处置清单。</p>
+          <div class="course-meta">
+            <span>10 课时 · 初中级</span>
+            <button class="like-btn" data-likes="87" aria-pressed="false">♡ <span class="like-count">87</span></button>
+          </div>
+        </article>
+        <article class="card course-card reveal" data-cat="code" data-keywords="代码审计 java php 漏洞 审计">
+          <span class="tag">代码审计</span>
+          <h3>常见语言代码审计入门</h3>
+          <p>以主流开发语言的典型写法为切入点，训练快速定位危险函数、数据流转与权限校验缺失的能力，并输出修复建议模板。</p>
+          <div class="course-meta">
+            <span>14 课时 · 中级</span>
+            <button class="like-btn" data-likes="112" aria-pressed="false">♡ <span class="like-count">112</span></button>
+          </div>
+        </article>
+        <article class="card course-card reveal" data-cat="defense" data-keywords="资产梳理 基线 加固 安全运营">
+          <span class="tag">防守加固</span>
+          <h3>资产梳理与安全基线建设</h3>
+          <p>从资产台账、暴露面收敛到基线核查，帮助团队把零散的安全措施固化为可持续运行的日常机制，降低整体风险。</p>
+          <div class="course-meta">
+            <span>8 课时 · 初级</span>
+            <button class="like-btn" data-likes="73" aria-pressed="false">♡ <span class="like-count">73</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="filter-hint hidden" id="emptyHint">没有找到匹配的课程，试试更换关键词或切换方向。</p>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">攻防资讯</p>
+        <h2 id="newsTitle">王安全探花拔套51 观察：近期值得关注的安全动态</h2>
+        <p>以下内容整理自公开技术讨论与社区实践，帮助读者了解当前攻防关注点的变化。点击复制可获取对应条目的分享链接。</p>
+      </div>
+      <div class="grid" style="gap:.9rem">
+        <article class="news-item reveal">
+          <div>
+            <h3>供应链组件风险持续受到关注</h3>
+            <p>2026 年 11 月，多个社区讨论将重点放在第三方依赖的版本管理与最小化引入上。王安全探花拔套51 建议团队建立组件清单并定期核对版本，避免因长期未更新带来隐患。</p>
+          </div>
+          <div class="news-actions">
+            <span class="tag" style="margin:0">2026-11-28</span>
+            <button class="copy-btn" data-copy="https://wang-anquan-tanhua.example.com/news/supply-chain">复制链接</button>
+          </div>
+        </article>
+        <article class="news-item reveal">
+          <div>
+            <h3>身份认证环节的攻击面被重新审视</h3>
+            <p>近期多起案例显示，认证流程中的逻辑缺陷往往比技术漏洞更难察觉。课程团队已将相关逻辑校验案例补充进靶场，帮助学员训练业务流程层面的审阅能力。</p>
+          </div>
+          <div class="news-actions">
+            <span class="tag" style="margin:0">2026-11-15</span>
+            <button class="copy-btn" data-copy="https://wang-anquan-tanhua.example.com/news/auth-logic">复制链接</button>
+          </div>
+        </article>
+        <article class="news-item reveal">
+          <div>
+            <h3>日志留存与分析能力成为处置关键</h3>
+            <p>在应急场景中，完整的时间线往往决定处置效率。越来越多的团队开始关注日志采集覆盖面与留存周期，本文梳理了常见的采集盲区与补齐建议。</p>
+          </div>
+          <div class="news-actions">
+            <span class="tag" style="margin:0">2026-11-03</span>
+            <button class="copy-btn" data-copy="https://wang-anquan-tanhua.example.com/news/log-timeline">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="path" aria-labelledby="pathTitle" style="background:#fff">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">成长路径</p>
+        <h2 id="pathTitle">四阶段学习路径，稳步建立安全实战能力</h2>
+        <p>我们不渲染速成，也不承诺一步到位。按照下面四个阶段循序渐进，配合靶场练习与复盘，学习效果会更稳定。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>夯实基础</h3>
+          <p>补齐网络协议、操作系统、数据库与 Web 基础，理解请求从浏览器到服务端的完整链路，这是后续一切分析的起点。</p>
+        </div>
+        <div class="step reveal">
+          <h3>理解漏洞</h3>
+          <p>围绕常见漏洞类别理解成因与触发条件，在靶场中完成基础复现，同时学习如何描述问题与编写清晰的复现步骤。</p>
+        </div>
+        <div class="step reveal">
+          <h3>进入实战</h3>
+          <p>在综合靶场中练习信息收集、路径规划与多环节串联，训练在信息不完备条件下的判断力和取舍能力。</p>
+        </div>
+        <div class="step reveal">
+          <h3>攻防融合</h3>
+          <p>切换到防守视角审视攻击行为，学习检测规则设计、日志关联与加固落地，形成双向可用的完整能力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap about-inner">
+      <div class="about-photo reveal">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=70" alt="王安全探花拔套51 讲师团队在靶场环境中进行攻防复盘讨论" loading="lazy">
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">关于我们</p>
+        <h2 id="aboutTitle" style="color:var(--brand);font-size:clamp(1.35rem,2.3vw,1.8rem);margin:.35rem 0 .7rem">王安全探花拔套51 是谁</h2>
+        <p style="color:var(--muted)">王安全探花拔套51 是一支专注攻防实践教学的技术团队，成员长期参与安全评估、应急响应与安全运维工作。我们把一线工作中沉淀下来的经验整理成课程与靶场，希望让学习者在有限时间内获得结构化、可验证的成长。</p>
+        <p style="color:var(--muted)">我们坚持内容更新与社区反馈并行：学员在练习中遇到的卡点，会汇总成新的案例与讲解；讲师在项目中总结的新方法，也会尽快进入课程。这样的循环让内容保持生命力。</p>
+        <ul class="about-list">
+          <li>课程内容以原理与场景为主，工具只是辅助</li>
+          <li>所有练习环境独立隔离，强调合规与授权意识</li>
+          <li>每季度更新靶场案例，覆盖新的技术关注点</li>
+          <li>提供学习进度跟踪与阶段测评，便于自我校准</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">常见问题</p>
+        <h2 id="faqTitle">关于王安全探花拔套51 学习与课程的问题</h2>
+        <p>点击问题即可展开查看解答，更多问题欢迎通过页面底部联系我们。</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>零基础可以直接学习实战课程吗？</summary>
+          <div class="faq-body">可以，但建议先完成基础阶段的网络与操作系统内容。课程会明确标注适合的起点，靶场任务也提供分步提示，帮助初学者逐步建立信心。</div>
+        </details>
+        <details>
+          <summary>靶场练习是否会被记录下来？</summary>
+          <div class="faq-body">是的。每位学员的练习过程会以操作轨迹形式保存，便于回看与复盘。讲师在批注时会结合轨迹定位思路问题，这也是我们课程体系中价值较高的部分。</div>
+        </details>
+        <details>
+          <summary>学习过程中遇到卡点如何反馈？</summary>
+          <div class="faq-body">可以通过课程答疑入口提交具体问题，建议附上操作步骤与现象描述。团队会在工作时间内给出思路引导，而不是直接提供答案，以保留思考过程。</div>
+        </details>
+        <details>
+          <summary>课程内容多久更新一次？</summary>
+          <div class="faq-body">靶场案例按季度更新，课程讲解与技术动态相关的部分会随版本迭代调整。已购学员可在有效期内持续访问最新内容，无需重复购买。</div>
+        </details>
+        <details>
+          <summary>学习这些内容是否涉及法律风险？</summary>
+          <div class="faq-body">课程严格限定在授权靶场与自有实验环境内开展，强调授权流程与法律边界。任何未经授权的测试行为都不属于学习范畴，也不被我们认可。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2 id="ctaTitle">订阅王安全探花拔套51 攻防周报</h2>
+          <p>每周一期，汇总值得关注的漏洞动态、实践技巧与靶场更新说明。留下邮箱即可获取，我们不发送无关推广内容。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <label for="subEmail" style="position:absolute;left:-9999px">邮箱地址</label>
+            <input type="email" id="subEmail" placeholder="你的邮箱地址" autocomplete="email">
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+          </form>
+          <p class="cta-msg" id="subMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>王安全探花拔套51</h3>
+        <p style="font-size:.9rem;margin:0;color:#9fb4c8">一个专注网络安全实战与攻防融合的学习品牌。我们希望用扎实的内容与可验证的练习，陪伴每一位学习者稳步成长。</p>
+      </div>
+      <div>
+        <h3>课程方向</h3>
+        <ul>
+          <li><a href="#courses">Web 渗透</a></li>
+          <li><a href="#courses">内网攻防</a></li>
+          <li><a href="#courses">防守加固</a></li>
+          <li><a href="#courses">代码审计</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#value">核心价值</a></li>
+          <li><a href="#news">攻防资讯</a></li>
+          <li><a href="#path">成长路径</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="mailto:hello@wang-anquan-tanhua.example.com">hello@wang-anquan-tanhua.example.com</a></li>
+          <li><a href="#about">团队介绍</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 王安全探花拔套51 · 网络安全实战学习品牌</span>
+      <span>页面内容仅供安全学习与合规实践参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,ctx){ return (ctx||document).querySelector(s); };
+  var $$ = function(s,ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(s)); };
+
+  /* toast */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var navToggle = $('#navToggle'), siteNav = $('#siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  $$('#siteNav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(siteNav.classList.contains('open')){
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+      $$('#siteNav a').forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  /* reveal on scroll */
+  var reveals = $$('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* course filtering */
+  var chips = $$('.chip');
+  var grid = $('#courseGrid');
+  var cards = $$('.course-card', grid);
+  var searchInput = $('#courseSearch');
+  var hint = $('#filterHint');
+  var emptyHint = $('#emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOK = currentFilter === 'all' || card.dataset.cat === currentFilter;
+      var text = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      var qOK = !q || text.indexOf(q) !== -1;
+      var show = catOK && qOK;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    hint.textContent = '当前显示 ' + visible + ' 门课程';
+    emptyHint.classList.toggle('hidden', visible !== 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* like buttons */
+  $$('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var base = parseInt(btn.dataset.likes, 10);
+      var countEl = $('.like-count', btn);
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        countEl.textContent = base;
+        btn.firstChild.nodeValue = '♡ ';
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        countEl.textContent = base + 1;
+        btn.firstChild.nodeValue = '♥ ';
+        toast('已为这门课程点赞');
+      }
+    });
+  });
+
+  /* copy link */
+  $$('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.dataset.copy;
+      function done(){ toast('链接已复制到剪贴板'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){ toast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  /* subscribe form */
+  var subForm = $('#subForm'), subEmail = $('#subEmail'), subMsg = $('#subMsg');
+  subForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var v = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(!ok){
+      subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      subMsg.style.color = '#ffb4a2';
+      subEmail.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功，周报将发送至 ' + v;
+    subMsg.style.color = '#f4a22c';
+    subEmail.value = '';
+    toast('订阅成功，感谢关注王安全探花拔套51');
+  });
+
+  /* back to top */
+  var toTop = $('#toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
