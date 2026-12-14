@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水浒淫转_水浒同人改写创作_水浒人物另类解读</title>
+<meta name="description" content="水浒淫转是一个专注水浒传同人改写与人物另类解读的创作站点，提供章节连载、人物志、创作手记与读者互动，带你重读水浒故事的另一面。">
+<meta name="keywords" content="水浒淫转,水浒同人,水浒传改写,水浒人物解读,古代小说同人">
+<link rel="canonical" href="https://shuihuyinzhuan.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "水浒淫转",
+  "url": "https://shuihuyinzhuan.example/",
+  "description": "水浒传同人改写与人物另类解读创作站点",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://shuihuyinzhuan.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --main:#7a1f3d;
+  --main-2:#a8324f;
+  --accent:#c9a227;
+  --ink:#24202a;
+  --ink-2:#4a4354;
+  --paper:#f6f1f4;
+  --card:#ffffff;
+  --line:#e4dbe0;
+  --ok:#2f7d5d;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(70,20,40,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.85;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--main);text-decoration:none}
+a:hover,a:focus-visible{color:var(--main-2);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::selection{background:var(--main);color:#fff}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(246,241,244,.92);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.12em;color:var(--main);display:flex;align-items:center;gap:.55rem}
+.logo .seal{
+  width:2.1rem;height:2.1rem;flex:0 0 auto;border-radius:8px;
+  background:linear-gradient(135deg,var(--main),var(--main-2));
+  color:#fff;font-size:.8rem;display:grid;place-items:center;letter-spacing:0;
+  box-shadow:var(--shadow);
+}
+.nav-links{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav-links a{
+  display:block;padding:.5rem .8rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#efe3e8;color:var(--main);text-decoration:none}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{
+  display:flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .5rem .3rem .85rem;
+}
+.search-box input{
+  border:0;outline:0;background:transparent;font:inherit;font-size:.9rem;width:8.5rem;color:var(--ink);
+}
+.search-box button{
+  border:0;cursor:pointer;background:var(--main);color:#fff;border-radius:999px;
+  padding:.3rem .8rem;font:inherit;font-size:.85rem;transition:background .2s;
+}
+.search-box button:hover{background:var(--main-2)}
+.menu-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--main);
+  border-radius:10px;padding:.45rem .7rem;font:inherit;cursor:pointer;font-size:.9rem;
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#3d1220 0%,#7a1f3d 45%,#a8324f 100%);
+  color:#fdf7f9;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,6vw,4.5rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(201,162,39,.28),transparent 42%),
+    radial-gradient(circle at 12% 88%,rgba(255,255,255,.14),transparent 46%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.35fr .95fr;gap:2.5rem;align-items:center}
+.hero h1{
+  font-size:clamp(1.9rem,1.2rem + 3.4vw,3.3rem);
+  line-height:1.25;margin:.4rem 0 1rem;letter-spacing:.03em;
+}
+.hero .kicker{
+  display:inline-block;font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:.25rem .9rem;
+}
+.hero p{color:#f3dfe5;max-width:36rem;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;border-radius:999px;padding:.7rem 1.6rem;font-size:.95rem;font-weight:700;
+  cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#2a1a06}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.25);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-figure{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-figure img{border-radius:10px;aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{font-size:.82rem;color:#ecd2da;margin-top:.7rem;line-height:1.6}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.9rem 1rem}
+.stat b{display:block;font-size:1.5rem;color:var(--accent)}
+.stat span{font-size:.82rem;color:#ecd2da}
+
+/* sections */
+.section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+.section-alt{background:#fff}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head .tag{color:var(--main-2);font-size:.8rem;letter-spacing:.22em}
+.section-head h2{font-size:clamp(1.4rem,1.05rem + 1.5vw,2.1rem);margin:.4rem 0 .7rem;line-height:1.35}
+.section-head p{color:var(--ink-2);margin:0}
+
+/* cards */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(70,20,40,.16);border-color:#d7c2cb}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.08rem;margin:0;line-height:1.5}
+.card-body p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.75}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.78rem;color:#8a7f8c;margin-top:auto;padding-top:.4rem}
+.chip{
+  display:inline-block;font-size:.75rem;padding:.12rem .6rem;border-radius:999px;
+  background:#f2e6ea;color:var(--main);border:1px solid #e6d2d9;
+}
+.chip-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.chip-btn{
+  font:inherit;font-size:.83rem;cursor:pointer;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:999px;padding:.35rem .95rem;transition:all .2s;
+}
+.chip-btn:hover{border-color:var(--main);color:var(--main)}
+.chip-btn[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff}
+
+/* action row */
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.6rem 0 .2rem}
+.act{
+  font:inherit;font-size:.82rem;cursor:pointer;background:#faf4f6;border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .8rem;color:var(--ink-2);transition:all .2s;
+}
+.act:hover{border-color:var(--main-2);color:var(--main)}
+.act[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff}
+
+/* characters */
+.char-card{
+  display:grid;grid-template-columns:104px 1fr;gap:1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s;
+}
+.char-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(70,20,40,.14)}
+.char-card img{width:104px;height:104px;border-radius:12px;object-fit:cover}
+.char-card h3{margin:0 0 .3rem;font-size:1.02rem}
+.char-card p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+/* quote band */
+.band{
+  background:linear-gradient(120deg,#32101c,#6b1c36);
+  color:#fbeef2;border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.band blockquote{margin:0;font-size:clamp(1.05rem,1rem + .6vw,1.5rem);line-height:1.7}
+.band cite{display:block;margin-top:.9rem;font-style:normal;font-size:.85rem;color:#e5bcc9}
+.band dl{display:grid;grid-template-columns:1fr;gap:.7rem;margin:0}
+.band dt{font-size:.8rem;color:var(--accent);letter-spacing:.1em}
+.band dd{margin:0;font-size:.9rem;color:#f0dce3}
+
+/* faq */
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;
+  padding:.2rem 1.1rem;transition:border-color .2s;
+}
+details.faq[open]{border-color:var(--main-2)}
+details.faq summary{
+  cursor:pointer;list-style:none;font-weight:700;padding:.85rem 0;font-size:.98rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--main);font-weight:400}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:0 0 1rem;color:var(--ink-2);font-size:.92rem}
+
+/* notice / editorial */
+.notice{
+  border-left:4px solid var(--accent);background:#fff;padding:1.1rem 1.3rem;border-radius:0 12px 12px 0;
+  box-shadow:var(--shadow);font-size:.92rem;color:var(--ink-2);
+}
+
+/* footer */
+.site-footer{
+  background:#2a1119;color:#dcc6cf;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:0;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.08em}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#dcc6cf;font-size:.9rem}
+.site-footer a:hover{color:var(--accent)}
+.site-footer p{font-size:.88rem;line-height:1.8;margin:0}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#b99ba7;
+}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,140%);
+  background:#2a1119;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .32s ease;z-index:80;
+}
+.toast.show{transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.6rem;z-index:70;border:0;cursor:pointer;
+  width:3rem;height:3rem;border-radius:50%;background:var(--main);color:#fff;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(70,20,40,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+.hidden{display:none !important}
+.empty-hint{padding:1.6rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:12px}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .band{grid-template-columns:1fr}
+  .search-box input{width:7rem}
+}
+@media (max-width:768px){
+  .menu-toggle{display:inline-block}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw 1rem;gap:.2rem;
+    box-shadow:0 14px 26px rgba(70,20,40,.14);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .6rem;width:100%}
+  .search-box{display:none}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .char-card{grid-template-columns:80px 1fr}
+  .char-card img{width:80px;height:80px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:2.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="水浒淫转 首页">
+      <span class="seal">转</span>水浒淫转
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#intro">缘起</a></li>
+        <li><a href="#chapters">连载</a></li>
+        <li><a href="#characters">人物志</a></li>
+        <li><a href="#craft">创作手记</a></li>
+        <li><a href="#news">动态</a></li>
+        <li><a href="#faq">问答</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <form class="search-box" id="searchForm" role="search" aria-label="站内检索">
+        <input type="search" id="searchInput" placeholder="检索章节与人物" aria-label="输入关键词检索">
+        <button type="submit">查找</button>
+      </form>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="kicker">同人改写 · 另类解读</span>
+        <h1>水浒淫转：在忠义之外，重写一百单八人的另一种活法</h1>
+        <p>这里不是对经典的复述，而是对经典的一次侧身。水浒淫转以《水浒传》的人物、地望与江湖规矩为骨架，用新的叙事视角去推演那些原著里被一笔带过的情绪、误会与选择，让梁山故事在另一种气质里重新生长。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">阅读最新连载</a>
+          <a class="btn btn-ghost" href="#craft">查看创作手记</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>128</b><span>篇已刊章节</span></div>
+          <div class="stat"><b>36</b><span>位人物个案</span></div>
+          <div class="stat"><b>9</b><span>卷完整长卷</span></div>
+          <div class="stat"><b>2026</b><span>年度更题进行中</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="暮色中的山岭与古旧栈道，象征水浒淫转故事中的江湖行旅场景" loading="lazy" width="900" height="675">
+        <figcaption>水浒淫转的叙事底色：夜色、山道与未说出口的心事。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 缘起 -->
+  <section class="section" id="intro">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">ORIGIN</span>
+        <h2>水浒淫转缘起：为什么要把旧故事再讲一遍</h2>
+        <p>经典被读得越久，越容易被定型。水浒淫转想做的，是把被定型的人物重新放回可能性里。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=70" alt="摊开在木桌上的古旧书页，呼应水浒淫转对原著的重新阅读" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>从文本缝隙里长出来的另一种叙事</h3>
+            <p>《水浒传》里有许多“时间空白”：某人为何忽然反目，某地为何一夜变天，某句狠话之后又藏着怎样的迟疑。水浒淫转沿着这些缝隙展开推演，尊重原著的方位与人物关系，却在动机与情感上给出新的解释，让读者看到一条并不矛盾、但足够陌生的路径。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=70" alt="夜色中的灯火与街巷，对应水浒淫转故事中的市井夜景" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>市井烟火气，而非单纯的刀光剑影</h3>
+            <p>比起一味放大打斗，水浒淫转更在意酒店、码头、驿路与更鼓声。酒碗的温度、灯笼的明暗、草席上的鼾声，才是一个江湖真正运转的方式。我们把笔力放在这些生活质地里，让改写带有可触摸的日常重量，而非空泛的传奇腔调。</p>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:1.6rem;color:var(--ink-2)">水浒淫转并非成品性的定论，而是一份持续修订的写作计划。每一卷更新之后，我们都会回到人物身上复核：这个选择是否合乎他的出身、武艺与脾气？如果答案松动，章节就会在新一轮校订里被改写。也正因如此，这个站点更像一间长期开放的草稿工坊，而不是一座封存的陈列室。</p>
+    </div>
+  </section>
+
+  <!-- 连载 -->
+  <section class="section section-alt" id="chapters">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">SERIALIZATION</span>
+        <h2>水浒淫转连载目录：用标签筛选你想读的那一卷</h2>
+        <p>每一卷都围绕一个人物或一处地望展开。用下方标签可以快速收敛到你要读的部分。</p>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="章节标签筛选">
+        <button class="chip-btn" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip-btn" data-filter="人物" aria-pressed="false">人物</button>
+        <button class="chip-btn" data-filter="地望" aria-pressed="false">地望</button>
+        <button class="chip-btn" data-filter="夜话" aria-pressed="false">夜话</button>
+        <button class="chip-btn" data-filter="番外" aria-pressed="false">番外</button>
+      </div>
+
+      <div class="grid grid-3" id="chapterGrid">
+        <article class="card" data-tag="人物">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=70" alt="暗调光线中的人物侧影，对应水浒淫转中一个独立人物卷的封面意象" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">人物</span>
+            <h3>卷三·林冲：雪夜之前的那顿酒</h3>
+            <p>草料场的大火烧到的只是屋瓦，真正被点燃的是一个人最后的耐心。这一卷回到雪夜前十天，写他如何一步步把“忍”这个字咽下去，又如何在某个不起眼的酒桌上第一次失了神。</p>
+            <div class="actions">
+              <button class="act like-btn" data-likes="248">♡ 248</button>
+              <button class="act fav-btn" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" data-url="https://shuihuyinzhuan.example/ch3">复制链接</button>
+            </div>
+            <div class="meta"><span>约 6,200 字</span><span>2026 年 11 月更新</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="地望">
+          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=70" alt="水边村镇与渡船，描绘水浒淫转中关于水泊地望的那一卷" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">地望</span>
+            <h3>卷五·水泊：芦苇荡里的规矩</h3>
+            <p>八百里水泊不是天然的秘密基地，而是一套被反复磨合出来的秩序。本卷从渔户、船工与巡哨的日常写起，交代这个“结义”的地方如何靠柴米与信用维持，也写出它的脆弱之处。</p>
+            <div class="actions">
+              <button class="act like-btn" data-likes="173">♡ 173</button>
+              <button class="act fav-btn" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" data-url="https://shuihuyinzhuan.example/ch5">复制链接</button>
+            </div>
+            <div class="meta"><span>约 5,400 字</span><span>2026 年 10 月更新</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="人物">
+          <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?auto=format&fit=crop&w=800&q=70" alt="烛火旁的孤灯与茶杯，对应水浒淫转夜读笔记系列的氛围" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">人物</span>
+            <h3>卷六·燕青：一身本事，半句难言</h3>
+            <p>会相扑、能吹箫、懂人情，这样的人在水浒淫转里被写成最清醒也最孤独的一个。他能周旋于任何场面，却始终在找一个可以不必周旋的片刻。本卷不写结局，只写他的选择。</p>
+            <div class="actions">
+              <button class="act like-btn" data-likes="312">♡ 312</button>
+              <button class="act fav-btn" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" data-url="https://shuihuyinzhuan.example/ch6">复制链接</button>
+            </div>
+            <div class="meta"><span>约 7,100 字</span><span>2026 年 11 月更新</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="夜话">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="深夜山道上的灯火，用作水浒淫转夜话系列的配图" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">夜话</span>
+            <h3>夜话一·客栈里的三种沉默</h3>
+            <p>赶路的、避祸的、等人的人坐在同一张长凳上，谁也不说自己的来处。水浒淫转的夜话系列不靠对白推进，而是用沉默的层次去写隔桌之间那点彼此照见的善意与戒备。</p>
+            <div class="actions">
+              <button class="act like-btn" data-likes="96">♡ 96</button>
+              <button class="act fav-btn" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" data-url="https://shuihuyinzhuan.example/yehua1">复制链接</button>
+            </div>
+            <div class="meta"><span>约 2,800 字</span><span>2026 年 9 月更新</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="番外">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=70" alt="微笑的年轻女性肖像，代表水浒淫转番外篇中的市井女性角色" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">番外</span>
+            <h3>番外·酒楼上的账本</h3>
+            <p>一个从未在原著里留下姓名的小人物，用一本账记下了江湖的收支。她不算英雄，也不惹是非，却是水浒淫转里最能看清一场风波来了又去的人。番外篇以她的口吻完成。</p>
+            <div class="actions">
+              <button class="act like-btn" data-likes="204">♡ 204</button>
+              <button class="act fav-btn" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" data-url="https://shuihuyinzhuan.example/fanwai1">复制链接</button>
+            </div>
+            <div class="meta"><span>约 3,600 字</span><span>2026 年 8 月更新</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="地望">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=70" alt="雾中的古道与远方山峦，用于水浒淫转驿路系列地望写作" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <span class="chip">地望</span>
+            <h3>卷七·驿路：三百里尘土的节奏</h3>
+            <p>押解与逃亡都发生在同一条路上，只是方向相反。本卷沿着驿路里程写人：何处可以换马、何处必定设卡、何处有能说上话的店家。水浒淫转相信地理决定命运，而不仅仅是勇气。</p>
+            <div class="actions">
+              <button class="act like-btn" data-likes="141">♡ 141</button>
+              <button class="act fav-btn" aria-pressed="false">收藏</button>
+              <button class="act copy-btn" data-url="https://shuihuyinzhuan.example/ch7">复制链接</button>
+            </div>
+            <div class="meta"><span>约 5,900 字</span><span>2026 年 12 月更新</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint hidden" id="emptyHint">没有匹配的章节，换一个标签试试，或清除筛选查看全部连载。</p>
+    </div>
+  </section>
+
+  <!-- 人物志 -->
+  <section class="section" id="characters">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">CHARACTERS</span>
+        <h2>水浒淫转人物志：把配角当主角来写</h2>
+        <p>我们相信，一个人物的可信度来自细节的密度，而不是标签的响亮。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="char-card">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=70" alt="男子侧脸肖像，对应水浒淫转人物志中的鲁达形象设定" loading="lazy" width="300" height="300">
+          <div>
+            <h3>鲁达 · 粗中有细的力气</h3>
+            <p>他不是莽，而是把想清楚的事做得又快又彻底。水浒淫转里的鲁达有记录尺寸的习惯，会记住谁的鞋底该换、谁家孩子怕黑。拳头落下的地方，其实先过了一遍心里那杆秤。</p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=70" alt="女性人物肖像，对应水浒淫转人物志里一位市井女掌柜的设定" loading="lazy" width="300" height="300">
+          <div>
+            <h3>孙二娘 · 酒旗之下的分寸</h3>
+            <p>水浒淫转把她写成一位极懂分寸的人：该热络时热络，该冷下来时一句话也不多说。她的酒楼是消息的集散地，也是许多逃亡者第一次真正喘气的角落。</p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=300&q=70" alt="年轻男子肖像，对应水浒淫转中武松这一人物的再诠释" loading="lazy" width="300" height="300">
+          <div>
+            <h3>武松 · 一条不肯拐弯的直线</h3>
+            <p>他的问题从来不是敢不敢，而是不懂得如何转弯。水浒淫转写他的困局：当规矩与情义指向相反的方向，他必须选一条路走到底，而代价往往落在旁人身上。</p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="https://images.unsplash.com/photo-1546525848-3ce03ca516f6?auto=format&fit=crop&w=300&q=70" alt="坐在窗边沉思的人物剪影，对应水浒淫转中吴用谋士角色的形象" loading="lazy" width="300" height="300">
+          <div>
+            <h3>吴用 · 算得清事，算不清人心</h3>
+            <p>一个精于筹划的人，最大的敌人往往是自己的确定性。水浒淫转让他一次次遭遇“算漏了”的时刻，并把这些时刻写成他真正的成长线。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 引用带 -->
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="band">
+        <blockquote>
+          “旧书不是不能翻新，只是翻新的人得先愿意把书页按平，再小心地掀起来看背面。”
+          <cite>—— 水浒淫转 编辑部 2026 年度手记</cite>
+        </blockquote>
+        <dl>
+          <div><dt>写作原则</dt><dd>不违背原著地望与人物基本身份，只在动机与情感层面进行推演。</dd></div>
+          <div><dt>审读流程</dt><dd>每卷成稿后交叉核对三次，重点检查时间线、器械与称谓是否自洽。</dd></div>
+          <div><dt>更新节奏</dt><dd>每月两更，年度卷宗在十二月集中校订并发布勘误。</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作手记 -->
+  <section class="section" id="craft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">NOTES</span>
+        <h2>水浒淫转创作手记：改写经典的三重克制</h2>
+        <p>改写不是讨好，也不是挑衅。它需要一套自查的标准，才不至于滑向失控。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">克制一</span>
+            <h3>不破坏世界的地理与器物</h3>
+            <p>谁用三尖两刃刀、谁骑马谁步行、何处设关何处有水寨，这些“硬事实”在水浒淫转里一律不轻易改动。人物可以被重写，但道路不能被凭空延长，粮食不能凭空出现。地理与人力的限制，正是故事张力的来源。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">克制二</span>
+            <h3>把情绪写在动作之前</h3>
+            <p>一句狠话之前，应当有若干克制的铺垫：一次停顿、一次挪开视线、一次把碗轻轻放下。水浒淫转要求每段情绪转折都必须有可指认的动作支撑，避免用形容词堆砌代替人物的选择。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">克制三</span>
+            <h3>留白大于定论</h3>
+            <p>并非所有问题都要在当卷回答。水浒淫转鼓励把疑问留在章末，让读者带着问题进入下一卷。留白并不等于含糊，它是把解释权交还给阅读的那个人，也让重读变得有意义。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice" style="margin-top:2rem">
+        <strong>关于本刊定位的说明：</strong>水浒淫转是面向成年读者的古典文学同人改写与阅读评论站点，内容以人物心理、市井生活与江湖规则的分析为主，注重文学性与可读性。所有章节均为虚构推演，与原著立场无关，请读者作为独立的文学文本看待。
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态 -->
+  <section class="section section-alt" id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">NEWS</span>
+        <h2>水浒淫转动态：校订、连载与读者活动</h2>
+        <p>记录这个写作计划在 2026 年冬天发生的几件小事。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">校订</span>
+            <h3>十二月勘误：三处称谓与一处里程</h3>
+            <p>本次校订修正了卷五中巡哨称谓的混用，并重新核对了水泊到驿路的里程数字。为避免后续章节矛盾，原“八十里”统一改为“一百二十里”，相关地图注释已同步更新。</p>
+            <div class="meta"><span>2026 年 12 月 3 日</span><span>编辑部</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">活动</span>
+            <h3>读者共读会：一起拆解“夜话”系列的沉默</h3>
+            <p>本月共读会聚焦水浒淫转的夜话系列，讨论一个问题：当人物不说话时，作者还能靠什么推进叙事？报名读者将获得该系列的分段注释本，可在阅读时标注自己的判断。</p>
+            <div class="meta"><span>2026 年 12 月 12 日</span><span>线上</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">连载</span>
+            <h3>卷七《驿路》完成终稿，新增两条支线</h3>
+            <p>原本只写了押解一条线，终稿补入逃亡者的反向视角，使同一段驿路出现两种节奏对照。这种对照结构将在下一卷继续沿用，作为水浒淫转中期的形式实验。</p>
+            <div class="meta"><span>2026 年 11 月 26 日</span><span>作者</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="chip">栏目</span>
+            <h3>新增“器物小记”栏目，专写兵器与日用</h3>
+            <p>水浒淫转开启一个新栏目，每期只写一件物品——一碗酒、一根扁担、一盏灯笼——从它的重量与用途谈人物的处境。首期写一碗被喝了三轮却始终没有人喝完的酒。</p>
+            <div class="meta"><span>2026 年 11 月 8 日</span><span>编辑部</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>水浒淫转常见问题</h2>
+        <p>关于内容边界、更新方式与阅读建议的几点说明。</p>
+      </div>
+      <details class="faq" open>
+        <summary>水浒淫转与原著的差别到底在哪里？</summary>
+        <p>水浒淫转保留了原著的人物身份、地望走向与主要事件框架，差别集中在动机解释与生活细节的填充。换句话说，重要的事情大多仍然发生，只是发生的方式与原因被重新讲述了一遍。</p>
+      </details>
+      <details class="faq">
+        <summary>这个站点的内容适合什么样的读者？</summary>
+        <p>面向已经至少粗略读过《水浒传》的成年读者。如果你熟悉主要人物的基本经历，就能更容易看出水浒淫转在哪些地方做了改写，也更能体会其中的分寸感。</p>
+      </details>
+      <details class="faq">
+        <summary>更新节奏是固定的吗？</summary>
+        <p>大体为每月两更，遇到集中校订时会提前在动态栏目公告。由于每一卷都要经过三次交叉核对，偶尔会有延后，延后的章节通常会在下一期补齐并附上勘误说明。</p>
+      </details>
+      <details class="faq">
+        <summary>可以投稿或提供改写线索吗？</summary>
+        <p>可以。站点欢迎以人物个案、器物考据、地理细节为方向的来稿与线索，回复方式见页脚联系信息。编辑部会优先处理带有具体文本位置说明的投稿建议。</p>
+      </details>
+      <details class="faq">
+        <summary>水浒淫转里的地名与里程是严格考据的吗？</summary>
+        <p>以原著叙述为主要依据，并参考常见的地理常识进行校正。凡属虚构推演的部分，我们会在卷末注释中明确标注，避免读者把改写内容误认为原著的既有设定。</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>水浒淫转</h4>
+        <p>一个持续修订的古典文学同人改写与阅读评论站点，用水浒淫转的方式重读那些被一句带过的人物与时刻。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#intro">水浒淫转缘起</a></li>
+          <li><a href="#chapters">连载目录</a></li>
+          <li><a href="#characters">人物志</a></li>
+          <li><a href="#craft">创作手记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容索引</h4>
+        <ul>
+          <li><a href="#news">水浒淫转动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#chapters">夜话系列</a></li>
+          <li><a href="#chapters">番外与器物小记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与投稿</h4>
+        <ul>
+          <li><a href="mailto:editor@shuihuyinzhuan.example">editor@shuihuyinzhuan.example</a></li>
+          <li><a href="#faq">投稿线索说明</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 水浒淫转 · 本站内容为虚构文学推演，仅供阅读与讨论</span>
+      <span>页面更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-likes'), 10);
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      var n = on ? base : base + 1;
+      btn.textContent = (on ? '♡ ' : '♥ ') + n;
+      if(!on){ showToast('已点赞这一卷'); }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '收藏' : '已收藏 ✓';
+      showToast(on ? '已取消收藏' : '已加入收藏夹');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-url');
+      var done = function(){ showToast('链接已复制：' + url); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, function(){
+          showToast('复制失败，请手动选择链接');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(err){ showToast('复制失败，请手动选择链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* 标签筛选 */
+  var filterBtns = document.querySelectorAll('.chip-btn');
+  var cards = document.querySelectorAll('#chapterGrid .card');
+  var emptyHint = document.getElementById('emptyHint');
+  function applyFilter(tag){
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = (tag === 'all') || (card.getAttribute('data-tag') === tag);
+      card.classList.toggle('hidden', !match);
+      if(match){ visible++; }
+    });
+    emptyHint.classList.toggle('hidden', visible > 0);
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      applyFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  /* 搜索过滤 */
+  var form = document.getElementById('searchForm');
+  var input = document.getElementById('searchInput');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = input.value.trim();
+    if(!q){
+      showToast('请输入检索关键词');
+      return;
+    }
+    var hits = 0, firstHit = null;
+    cards.forEach(function(card){
+      var text = card.textContent || '';
+      var match = text.indexOf(q) > -1;
+      card.classList.toggle('hidden', !match);
+      if(match){ hits++; if(!firstHit){ firstHit = card; } }
+    });
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    emptyHint.classList.toggle('hidden', hits > 0);
+    if(hits > 0){
+      showToast('找到 ' + hits + ' 条相关章节');
+      firstHit.scrollIntoView({behavior:'smooth', block:'center'});
+    } else {
+      showToast('未找到相关内容，可尝试其他关键词');
+    }
+  });
+  input.addEventListener('input', function(){
+    if(input.value.trim() === ''){
+      filterBtns.forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+      });
+      applyFilter('all');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
